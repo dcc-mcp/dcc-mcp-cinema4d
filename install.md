@@ -6,7 +6,9 @@ It never modifies the Cinema 4D application. The canonical raw guide is
 
 ## Requirements
 
-- Cinema 4D R21 or newer, installed and licensed through Maxon's supported process.
+- A licensed Cinema 4D build in the declared compatibility matrix, installed
+  through Maxon's supported process, with a Python 3 `c4dpy`. The matrix
+  currently declares R23 through 2026 as driver-compatible; verify the host.
 - The matching canonical `c4dpy` executable from that exact Cinema 4D installation.
 - External Python 3.9 or newer with `dcc-mcp-core>=0.20.36,<1.0.0` and this adapter installed in the same interpreter.
 - Read/write access to every path listed in `DCC_MCP_CINEMA4D_ALLOWED_ROOTS`.
@@ -23,7 +25,8 @@ the host installation and license workflow.
 | macOS | `/Applications/Maxon Cinema 4D 2026/c4dpy.app/Contents/MacOS/c4dpy` | application bundle metadata, file identity, size, and SHA-256 |
 | Linux | `/opt/maxon/Cinema 4D 2026/c4dpy` | canonical install-root version, file identity, size, and SHA-256 |
 
-The host floor is Cinema 4D R21. The service floor is Python 3.9 and Core
+The install SOP's coarse build floor is Cinema 4D R21; that check alone does
+not establish driver compatibility. The service floor is Python 3.9 and Core
 0.20.36. A selected executable, Python distribution, receipt, or live process
 whose identity changes during an operation is rejected.
 
@@ -39,11 +42,11 @@ install problems:
 
 The service-side floor is enforced by `requires-python`. The host-side floor is
 **not** something Maxon's release installer negotiates with you: it is whatever
-interpreter that Cinema 4D build ships. Cinema 4D releases whose `c4dpy` is
-Python 2.7 (the R21 and R22 lines) cannot run the packaged driver at all,
-because the driver uses `os.replace` and text-mode `open(encoding=...)`, neither
-of which exists on Python 2.7. In practice that makes R23 the effective floor
-even though the build floor is R21.
+interpreter that Cinema 4D build ships. A `c4dpy` running Python 2.7 cannot
+run the packaged driver because the driver uses `os.replace` and text-mode
+`open(encoding=...)`, neither of which exists on Python 2.7. The matrix expects
+R21 and R22 to use Python 2.7 and declares R23 as the first driver-compatible
+line, but those mappings have not been executed on a licensed host.
 
 Both sides are reported together, so you can see the pairing without guessing:
 

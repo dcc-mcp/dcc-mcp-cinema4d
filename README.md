@@ -54,8 +54,9 @@ importers or exporters fail with a format-specific error.
 
 ## Requirements
 
-- Cinema 4D R21 or newer with a valid license.
-- The matching `c4dpy` executable shipped with that Cinema 4D installation.
+- A licensed Cinema 4D build in the declared compatibility matrix, with a
+  matching `c4dpy` that can run the Python 3 driver. The matrix currently
+  declares R23 through 2026 as driver-compatible; verify the selected host.
 - Python 3.9 or newer for the DCC-MCP service.
 - `dcc-mcp-core>=0.20.36,<1.0.0` in the same Python distribution.
 
@@ -72,10 +73,12 @@ The adapter spans two Python runtimes. Most setup confusion comes from mixing th
 | Service | the Python the adapter is installed into | 3.9 | MCP server, `install`/`doctor`/`verify`, path and timeout policy, bridge |
 | Host | the Python **inside `c4dpy`** | 3 | the packaged driver, which imports `c4d` and touches the scene |
 
-The service floor is this package's `requires-python`. The host floor is decided by
-whichever interpreter that Cinema 4D build ships, and releases whose `c4dpy` is
-Python 2.7 (the R21 and R22 lines) cannot run the driver. That makes R23 the effective
-floor in practice, even though the build floor is R21.
+The service floor is this package's `requires-python`. The host interpreter is
+the one shipped inside the selected `c4dpy`. The matrix expects R21 and R22 to
+use Python 2.7, which cannot run the packaged driver, and declares R23 as the
+first driver-compatible release line. These release-to-interpreter mappings
+have not been executed on a licensed host; the install SOP's R21 build floor
+alone does not establish that a host is usable.
 
 `doctor --json` reports both: `checks.runtime.python_version` is the host side, and
 `plan.python.version` is the service side.
