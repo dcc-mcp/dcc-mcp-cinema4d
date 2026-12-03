@@ -42,7 +42,7 @@ from .compat import (
 
 DCC_TYPE = "c4d"
 COMMAND = "dcc-mcp-cinema4d"
-MINIMUM_CORE_VERSION = "0.20.36"
+MINIMUM_CORE_VERSION = "0.22.2"
 MINIMUM_HOST_BUILD = 21_000
 MAX_TIMEOUT_SECS = 1_800.0
 
