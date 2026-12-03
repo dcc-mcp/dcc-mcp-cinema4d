@@ -58,7 +58,7 @@ importers or exporters fail with a format-specific error.
   matching `c4dpy` that can run the Python 3 driver. The matrix currently
   declares R23 through 2026 as driver-compatible; verify the selected host.
 - Python 3.9 or newer for the DCC-MCP service.
-- `dcc-mcp-core>=0.20.36,<1.0.0` in the same Python distribution.
+- `dcc-mcp-core>=0.22.2,<1.0.0` in the same Python distribution.
 
 Maxon documents that `c4dpy` is a headless Cinema 4D instance capable of loading,
 constructing, saving, and rendering scenes, but it requires a real Cinema 4D installation
