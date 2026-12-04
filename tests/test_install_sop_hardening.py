@@ -72,7 +72,7 @@ def _request(
 def test_uses_released_core_contract_and_official_schema(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    assert installer.MINIMUM_CORE_VERSION == "0.20.36"
+    assert installer.MINIMUM_CORE_VERSION == "0.22.2"
     installer._require_official_core_contract()
     context = _context(tmp_path)
     monkeypatch.setattr(installer, "_resolve_context", lambda *_args, **_kwargs: context)

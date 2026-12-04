@@ -10,7 +10,7 @@ It never modifies the Cinema 4D application. The canonical raw guide is
   through Maxon's supported process, with a Python 3 `c4dpy`. The matrix
   currently declares R23 through 2026 as driver-compatible; verify the host.
 - The matching canonical `c4dpy` executable from that exact Cinema 4D installation.
-- External Python 3.9 or newer with `dcc-mcp-core>=0.20.36,<1.0.0` and this adapter installed in the same interpreter.
+- External Python 3.9 or newer with `dcc-mcp-core>=0.22.2,<1.0.0` and this adapter installed in the same interpreter.
 - Read/write access to every path listed in `DCC_MCP_CINEMA4D_ALLOWED_ROOTS`.
 
 The adapter does not download, scrape, update, or execute a remote Cinema 4D
@@ -27,7 +27,7 @@ the host installation and license workflow.
 
 The install SOP's coarse build floor is Cinema 4D R21; that check alone does
 not establish driver compatibility. The service floor is Python 3.9 and Core
-0.20.36. A selected executable, Python distribution, receipt, or live process
+0.22.2. A selected executable, Python distribution, receipt, or live process
 whose identity changes during an operation is rejected.
 
 ### Two interpreters
@@ -223,7 +223,7 @@ Maxon installation, license data, operator projects, or unrelated state files.
 ## Troubleshooting
 
 - `host` or `host_identity`, exit `10`: select the exact non-linked Maxon `c4dpy` binary and retry the generated command.
-- `python` or `core_version`, exit `10`: invoke the CLI through the exact Python distribution that owns adapter and Core 0.20.36 or newer.
+- `python` or `core_version`, exit `10`: invoke the CLI through the exact Python distribution that owns adapter and Core 0.22.2 or newer.
 - `host_version`, exit `40`: the Cinema 4D build is outside the declared matrix, or its `c4dpy` interpreter cannot run the packaged driver. Check `host_matrix` in the JSON report for the declared ranges, the observed interpreter, and any `interpreter_drift`.
 - `receipt`, exit `30`: preserve and review the foreign or malformed receipt; do not delete it blindly.
 - `busy`, exit `30`: another mutation owns the state root; wait for it to finish.
