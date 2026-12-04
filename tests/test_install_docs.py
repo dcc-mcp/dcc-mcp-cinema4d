@@ -32,7 +32,7 @@ def test_install_guide_documents_standalone_wheel_and_verify_contract() -> None:
     assert "no adapter-managed binary cache" in guide
     assert "atomic receipt" in guide
     assert "mutation lock" in guide
-    assert "dcc-mcp-core>=0.20.36" in guide
+    assert "dcc-mcp-core>=0.22.2" in guide
     assert "There is no adapter daemon" in guide
     assert "https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cinema4d/main/install.md" in guide
 
@@ -55,7 +55,25 @@ def test_readme_documents_the_two_interpreter_boundary() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     assert "Two interpreters" in readme
-    assert "dcc-mcp-core>=0.20.36" in readme
+    assert "dcc-mcp-core>=0.22.2" in readme
+
+
+def test_readme_makes_the_dccmcp_cli_the_primary_path() -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    # The official CLI is the documented install and control path; the legacy
+    # executable is named only as a compatibility alias.
+    assert "Install or update the CLI" in readme
+    assert "scripts/install-cli.sh" in readme
+    assert "scripts/install-cli.ps1" in readme
+    assert "dccmcp update check" in readme
+    assert "dccmcp list" in readme
+    assert "dccmcp dcc-types" in readme
+    assert "compatibility alias" in readme
+    # The pip wheel remains a service-side supplement, not the main path.
+    assert "python -m pip install dcc-mcp-cinema4d" in readme
+    h2_headings = [line for line in readme.splitlines() if line.startswith("## ")]
+    assert sum(line == "## Install" for line in h2_headings) == 1
 
 
 def test_ci_runs_explicit_doctor_json_smoke() -> None:

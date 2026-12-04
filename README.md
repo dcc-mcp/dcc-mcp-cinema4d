@@ -31,6 +31,21 @@ This block is generated from the catalog entry in
 Re-run the generator after changing the catalog.
 <!-- dcc-mcp-coverage-pointer:end -->
 
+## Use Cinema 4D with AI agents
+
+Install the official [DCC-MCP Agent Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#install),
+start a licensed Cinema 4D host with this adapter enabled, and confirm the
+instance is registered:
+
+```bash
+dccmcp list
+```
+
+The result must include a `c4d` adapter. If it does not, run `dccmcp doctor` to
+inspect the connection before configuring the host. See the
+[adapter connection guide](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#adapter-connection-troubleshooting)
+for recovery steps.
+
 ## Capabilities
 
 - Discover and report the real Cinema 4D, Python, and API versions.
@@ -58,7 +73,7 @@ importers or exporters fail with a format-specific error.
   matching `c4dpy` that can run the Python 3 driver. The matrix currently
   declares R23 through 2026 as driver-compatible; verify the selected host.
 - Python 3.9 or newer for the DCC-MCP service.
-- `dcc-mcp-core>=0.20.36,<1.0.0` in the same Python distribution.
+- `dcc-mcp-core>=0.22.2,<1.0.0` in the same Python distribution.
 
 Maxon documents that `c4dpy` is a headless Cinema 4D instance capable of loading,
 constructing, saving, and rendering scenes, but it requires a real Cinema 4D installation
@@ -101,17 +116,49 @@ opt-in real-host test on a licensed machine. See [`install.md`](install.md).
 
 ## Install
 
-See [`install.md`](install.md) for the official Core Install SOP contract,
-identity-bound planning, atomic receipt, verification, upgrade, uninstall, and troubleshooting.
+The `dccmcp` CLI is the standard control path for shell-capable agents and the
+recommended way to install and enable this adapter. `dcc-mcp-cli` remains a
+compatibility alias; use `dccmcp` in new setup and automation.
+
+### Install or update the CLI
+
+Install the latest official release with the platform installer:
+
+```bash
+# Linux/macOS
+curl -fsSL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.sh | sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
+```
+
+Keep an official build current through the release manifest:
+
+```bash
+dccmcp update check
+dccmcp update
+```
+
+`update` stages the latest CLI for the next launch; it does not update a running
+`dcc-mcp-server`, which must be upgraded in its own environment. See the
+[CLI reference](https://github.com/dcc-mcp/dcc-mcp-core/blob/main/docs/guide/cli-reference.md)
+for gateway profiles and remote deployment.
+
+### Enable the adapter
+
+Install the adapter wheel into the Python distribution that will host the MCP
+service, then plan and execute the licensed host setup. This is the only
+pip-based step and it applies to the **service side** only; the Cinema 4D host
+itself must be installed through Maxon's supported process.
 
 ```bash
 python -m pip install dcc-mcp-cinema4d
 dcc-mcp-cinema4d plan --target install --c4dpy <absolute-c4dpy-path> --json
 dcc-mcp-cinema4d install --c4dpy <absolute-c4dpy-path> --json --yes
-dcc-mcp-cinema4d doctor --c4dpy <absolute-c4dpy-path> --json
 ```
 
-Set the licensed runtime and allowed workspace before starting the adapter:
+Point the service at the licensed runtime and the allowed workspace before
+starting the adapter:
 
 ```powershell
 $env:DCC_MCP_CINEMA4D_C4DPY = "C:\Program Files\Maxon Cinema 4D 2026\c4dpy.exe"
@@ -119,28 +166,38 @@ $env:DCC_MCP_CINEMA4D_ALLOWED_ROOTS = "D:\projects;D:\exports"
 dcc-mcp-cinema4d
 ```
 
-For an explicit standalone readiness check:
+Verify readiness with the standalone check:
 
-```powershell
-dcc-mcp-cinema4d verify --c4dpy "C:\Program Files\Maxon Cinema 4D 2026\c4dpy.exe" --json
+```bash
+dcc-mcp-cinema4d verify --c4dpy <absolute-c4dpy-path> --json
 ```
 
-Lifecycle execution binds the exact Maxon product/file identity, digest, selected Python
-distribution, live PID/start token, and adapter-owned receipt. The default allowed root is
-the adapter's current working directory.
+Lifecycle execution binds the exact Maxon product/file identity, digest, selected
+Python distribution, live PID/start token, and adapter-owned receipt. The
+default allowed root is the adapter's current working directory. See
+[`install.md`](install.md) for the full install SOP contract.
 
 ## Agent workflow
 
+`dccmcp` is the standard control path for discovery and calls; the default local
+profile may call an instance directly, while gateway routing is available for
+agent sessions. IDE users may use the MCP endpoint. Prefer typed skills and tools
+over raw scripts.
+
 ```bash
-dcc-mcp-cli list
-dcc-mcp-cli search Cinema 4D status --dcc-type c4d
-dcc-mcp-cli load-skill cinema4d-session --dcc-type c4d --instance-id <id>
-dcc-mcp-cli describe c4d.<id>.get_status
-dcc-mcp-cli call c4d.<id>.get_status --json '{}'
+dccmcp dcc-types
+dccmcp list
+dccmcp search --query "Cinema 4D status" --dcc-type c4d
+dccmcp describe c4d.<id>.get_status
+dccmcp call c4d.<id>.get_status --json '{}'
 ```
 
-Load `cinema4d-modeling` only when modeling, interchange, or rendering tools are needed.
-Use `--wait` for document operations because they run as bounded asynchronous jobs.
+Load `cinema4d-modeling` only when modeling, interchange, or rendering tools are
+needed. Use `--wait` for document operations because they run as bounded
+asynchronous jobs. For post-task improvement, route calls with
+`--require-gateway --agent-session-id <task-id>` and query
+`dccmcp stats --range 24h --session-id <task-id>`; direct local MCP calls are not
+included in gateway statistics.
 
 ## Development
 
