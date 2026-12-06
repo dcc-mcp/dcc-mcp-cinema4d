@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.4](https://github.com/dcc-mcp/dcc-mcp-cinema4d/compare/v0.3.3...v0.3.4) (2026-12-04)
+
+
+### Documentation
+
+* clarify Cinema 4D host compatibility ([3acd344](https://github.com/dcc-mcp/dcc-mcp-cinema4d/commit/3acd3444d31af2a0ac2726fd0cc55985aa349a20))
+* modernize install guide and raise Core floor to 0.22.2 ([#32](https://github.com/dcc-mcp/dcc-mcp-cinema4d/issues/32)) ([b51acba](https://github.com/dcc-mcp/dcc-mcp-cinema4d/commit/b51acbac6eb340b882e9cf9bc8706368fca4e393))
+* refresh the generated DCC-MCP host matrix pointer ([#28](https://github.com/dcc-mcp/dcc-mcp-cinema4d/issues/28)) ([99a728d](https://github.com/dcc-mcp/dcc-mcp-cinema4d/commit/99a728da04966fe8cc5eb06061bf31c56e2ca2f0))
+
 ## [0.3.3](https://github.com/dcc-mcp/dcc-mcp-cinema4d/compare/v0.3.2...v0.3.3) (2026-11-24)
 
 
