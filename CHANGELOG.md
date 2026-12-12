@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/dcc-mcp/dcc-mcp-cinema4d/compare/v0.3.4...v0.4.0) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for Cinema 4D ([2833776](https://github.com/dcc-mcp/dcc-mcp-cinema4d/commit/28337761437dbf1a1dcc0da2d7061a4d25ca891a))
+* refresh DCC Buddy branding for Cinema 4D ([1871f8d](https://github.com/dcc-mcp/dcc-mcp-cinema4d/commit/1871f8d43d2fa3506731abfcd23152a16d0db7d6))
+
 ## [0.3.4](https://github.com/dcc-mcp/dcc-mcp-cinema4d/compare/v0.3.3...v0.3.4) (2026-12-04)
 
 
