@@ -5,7 +5,7 @@ build-backend="hatchling.build"
 [project]
 name="dcc-mcp-cinema4d"
 version="0.3.4"
-description="Production Cinema 4D adapter for typed headless modeling, interchange, inspection, and rendering"
+description="DCC Buddy for Cinema 4D — Model, inspect and render scenes through MCP and c4dpy"
 readme="README.md"
 requires-python=">=3.9"
 license={text="MIT"}
