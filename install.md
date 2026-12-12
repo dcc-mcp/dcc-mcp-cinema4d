@@ -1,5 +1,10 @@
 # Cinema 4D Standalone Install SOP v1
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-buddy-c4d-icon-dark.svg">
+  <img align="right" src="docs/assets/dcc-buddy-c4d-icon.svg" width="32" height="32" alt="">
+</picture>
+
 This adapter runs typed operations through Maxon's licensed headless `c4dpy`.
 It never modifies the Cinema 4D application. The canonical raw guide is
 <https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cinema4d/main/install.md>.

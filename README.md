@@ -1,10 +1,13 @@
-# dcc-mcp-cinema4d
+# DCC Buddy for Cinema 4D
 
 <p align="center">
-  <img src="docs/assets/dcc-mcp-cinema4d.svg" alt="DCC-MCP · CINEMA 4D" width="600">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dcc-mcp-cinema4d-dark.svg">
+    <img src="docs/assets/dcc-mcp-cinema4d.svg" alt="DCC Buddy for Cinema 4D" width="600">
+  </picture>
 </p>
 
-Typed Cinema 4D document automation for DCC-MCP, executed through Maxon's licensed
+Typed Cinema 4D document automation for DCC Buddy, executed through Maxon's licensed
 headless `c4dpy` runtime.
 
 ![Typed primitives assembled, validated, rendered, and prepared for interchange through Cinema 4D](docs/images/dcc-mcp-cinema4d-showcase.webp)
@@ -13,14 +16,14 @@ _Illustrative workflow limited to the adapter's implemented primitive, transform
 
 <!-- dcc-mcp-coverage-pointer:start -->
 <!-- Generated from dcc-mcp-catalog.yml by scripts/generate_adapter_pointer.py in dcc-mcp/dcc-mcp-core. Do not edit by hand. -->
-## Part of the DCC-MCP host matrix
+## Part of the DCC Buddy host matrix
 
 **dcc-mcp-cinema4d** — Cinema 4D adapter for typed headless modeling, interchange,
 inspection, and rendering.
 
-It is one of **49 host adapters** in the DCC-MCP catalog. Every adapter speaks the same
-MCP protocol and builds on the same core runtime contract; each one exposes the tools
-its own host needs on top of that.
+It is one of **49 host adapters** in the DCC Buddy catalog. Every adapter speaks the
+same MCP protocol and builds on the same core runtime contract; each one exposes the
+tools its own host needs on top of that.
 
 - [All host adapters and install metadata](https://dcc-mcp.github.io/ecosystem)
 - [Host matrix on the core README](https://github.com/dcc-mcp/dcc-mcp-core#readme)
@@ -33,7 +36,7 @@ Re-run the generator after changing the catalog.
 
 ## Use Cinema 4D with AI agents
 
-Install the official [DCC-MCP Agent Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#install),
+Install the official [DCC Buddy Agent Skill](https://github.com/dcc-mcp/dcc-mcp-agent-plugins#install),
 start a licensed Cinema 4D host with this adapter enabled, and confirm the
 instance is registered:
 
@@ -72,7 +75,7 @@ importers or exporters fail with a format-specific error.
 - A licensed Cinema 4D build in the declared compatibility matrix, with a
   matching `c4dpy` that can run the Python 3 driver. The matrix currently
   declares R23 through 2026 as driver-compatible; verify the selected host.
-- Python 3.9 or newer for the DCC-MCP service.
+- Python 3.9 or newer for the DCC Buddy service.
 - `dcc-mcp-core>=0.22.2,<1.0.0` in the same Python distribution.
 
 Maxon documents that `c4dpy` is a headless Cinema 4D instance capable of loading,

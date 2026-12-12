@@ -1,0 +1,5 @@
+# Keep the reviewed adapter SVG bytes stable across checkouts.
+/docs/assets/dcc-mcp-cinema4d.svg text eol=lf
+/docs/assets/dcc-mcp-cinema4d-dark.svg text eol=lf
+/docs/assets/dcc-buddy-c4d-icon.svg text eol=lf
+/docs/assets/dcc-buddy-c4d-icon-dark.svg text eol=lf
