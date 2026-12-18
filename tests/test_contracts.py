@@ -3,10 +3,25 @@ from unittest.mock import patch
 
 import yaml
 
+from dcc_mcp_cinema4d import install as installer
 from dcc_mcp_cinema4d.server import Cinema4dMcpServer
 
 ROOT = Path(__file__).parents[1]
 SKILLS = ROOT / "src" / "dcc_mcp_cinema4d" / "skills"
+
+
+def test_declared_dependency_floors_match_the_runtime_preflight():
+    """pip must not resolve a Core or server older than the preflight floor.
+
+    The runtime rejects dcc-mcp-core and dcc-mcp-server below
+    MINIMUM_CORE_VERSION, but dcc-mcp-core only pulls an older server floor.
+    The adapter therefore has to declare both floors itself.
+    """
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    floor = installer.MINIMUM_CORE_VERSION
+
+    assert "dcc-mcp-core>=%s,<1.0.0" % floor in pyproject
+    assert "dcc-mcp-server>=%s,<1.0.0" % floor in pyproject
 
 
 def test_server_uses_core_canonical_c4d_type():
