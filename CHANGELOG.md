@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/dcc-mcp/dcc-mcp-cinema4d/compare/v0.4.0...v0.4.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* align declared server dependency floor with runtime preflight ([e31b705](https://github.com/dcc-mcp/dcc-mcp-cinema4d/commit/e31b705d4c1ceb3d15620f6ae43098003d1fab94))
+
 ## [0.4.0](https://github.com/dcc-mcp/dcc-mcp-cinema4d/compare/v0.3.4...v0.4.0) (2026-12-12)
 
 
