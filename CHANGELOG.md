@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/dcc-mcp/dcc-mcp-cinema4d/compare/v0.4.1...v0.4.2) (2026-12-29)
+
+
+### Documentation
+
+* refresh the DCC Buddy host count and update the CI workflow pin ([#37](https://github.com/dcc-mcp/dcc-mcp-cinema4d/issues/37)) ([6d23186](https://github.com/dcc-mcp/dcc-mcp-cinema4d/commit/6d23186fb28e690a7903aad2dab0869ae5d4db73))
+
 ## [0.4.1](https://github.com/dcc-mcp/dcc-mcp-cinema4d/compare/v0.4.0...v0.4.1) (2026-12-18)
 
 
