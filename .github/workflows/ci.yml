@@ -3,12 +3,13 @@ name: CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, "release-please--branches--**"]
+    branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, labeled]
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}${{ (github.event_name == 'pull_request' && github.event.action == 'labeled' && github.event.label.name != 'ci:macos') && format('-noop-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 permissions:
@@ -16,13 +17,15 @@ permissions:
 
 jobs:
   test:
+    if: ${{ github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'ci:macos' }}
     name: Test Python ${{ matrix.python }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Gate macOS on PRs behind the ci:macos label; push to main and manual runs keep macOS.
+        os: ${{ fromJSON((github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:macos')) && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
         python: ["3.9", "3.12"]
         # Python 3.9 has Ubuntu 24.04 builds, but no Ubuntu 26.04 build.
         exclude:
@@ -43,6 +46,7 @@ jobs:
       - run: python -m pytest -m "not cinema4d"
 
   lint-and-build:
+    if: ${{ github.event_name != 'pull_request' || github.event.action != 'labeled' || github.event.label.name == 'ci:macos' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
